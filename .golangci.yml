@@ -1,0 +1,40 @@
+version: "2"
+
+run:
+  timeout: 5m
+  go: "1.25"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - revive
+    - ineffassign
+    - misspell
+    - gosec
+    - bodyclose
+    - gocyclo
+    - exhaustive
+
+  settings:
+    gocyclo:
+      min-complexity: 15
+    revive:
+      rules:
+        - name: exported
+        - name: var-naming
+        - name: package-comments
+    gosec:
+      excludes:
+        - G104 # errors checked explicitly
+
+formatters:
+  enable:
+    - goimports
+    - gofmt
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

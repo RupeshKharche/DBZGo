@@ -1,0 +1,43 @@
+groups:
+  - name: dbzgo-cdc
+    rules:
+      - alert: CDCReplicationLagHigh
+        expr: go_pq_cdc_replication_slot_slot_lag > 300000000000
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Replication lag > 5 min"}
+      - alert: CDCReplicationLagCritical
+        expr: go_pq_cdc_replication_slot_slot_lag > 900000000000
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "Replication lag > 15 min"}
+      - alert: CDCRetainedWALHigh
+        expr: go_pq_cdc_replication_slot_slot_retained_wal_size > 10737418240
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Retained WAL > 10 GB"}
+      - alert: CDCRetainedWALCritical
+        expr: go_pq_cdc_replication_slot_slot_retained_wal_size > 53687091200
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "Retained WAL > 50 GB"}
+      - alert: CDCMemoryGrowth
+        expr: increase(process_resident_memory_bytes[1h]) / process_resident_memory_bytes offset 1h > 0.2
+        for: 1h
+        labels: {severity: warning}
+        annotations: {summary: "RSS grew > 20% over 1h"}
+      - alert: CDCKafkaDeliveryFailures
+        expr: increase(go_pq_cdc_kafka_producer_errors_total[5m]) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Kafka delivery failures in last 5m"}
+      - alert: CDCStalledProgress
+        expr: increase(go_pq_cdc_insert_total[10m]) == 0 and increase(go_pq_cdc_update_total[10m]) == 0 and increase(go_pq_cdc_delete_total[10m]) == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "No CDC events in 10m on active DB"}
+      - alert: CDCVisibilityGuardTimeouts
+        expr: increase(go_pq_cdc_visibility_timeout_total[5m]) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Visibility guard timeouts increasing"}
