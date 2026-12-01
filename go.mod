@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	github.com/Trendyol/go-pq-cdc v1.14.17
-	github.com/Trendyol/go-pq-cdc-kafka v1.4.8
+	github.com/Trendyol/go-pq-cdc-kafka v1.5.8
 	github.com/jackc/pgx/v5 v5.9.2
 	github.com/segmentio/kafka-go v0.4.51
 	gopkg.in/yaml.v2 v2.4.0

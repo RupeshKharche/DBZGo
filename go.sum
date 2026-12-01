@@ -1,7 +1,7 @@
 github.com/Trendyol/go-pq-cdc v1.14.17 h1:AuPUxUSFWhzoqDPjKVS3CaNepJuq0AS1Ye/qm5NYDKA=
 github.com/Trendyol/go-pq-cdc v1.14.17/go.mod h1:a0Z9SANfTzs/5tQyBq2cUCkzyW2rgDrdpQuegKKSx34=
-github.com/Trendyol/go-pq-cdc-kafka v1.4.8 h1:AwjTpXmit0FWYmD3wpAguzLU+H2ME6vOcjPH82J+K+0=
-github.com/Trendyol/go-pq-cdc-kafka v1.4.8/go.mod h1:zwS5Nk5MbQRAUgCCavgzSeX8s4ZKbZ5Fhci3POE7wwA=
+github.com/Trendyol/go-pq-cdc-kafka v1.5.8 h1:dJY9fW8D3B/HX5uK82LVNmU9GzyVY9dn7IYeHiiBS6A=
+github.com/Trendyol/go-pq-cdc-kafka v1.5.8/go.mod h1:zwS5Nk5MbQRAUgCCavgzSeX8s4ZKbZ5Fhci3POE7wwA=
 github.com/avast/retry-go/v4 v4.6.0 h1:K9xNA+KeB8HHc2aWFuLb25Offp+0iVRXEvFx8IinRJA=
 github.com/avast/retry-go/v4 v4.6.0/go.mod h1:gvWlPhBVsvBbLkVGDg/KwvBv0bEkCOLRRSHKIr2PyOE=
 github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
