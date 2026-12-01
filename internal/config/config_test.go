@@ -59,10 +59,10 @@ func TestLoadFile_MissingRequired(t *testing.T) {
 	// Empty config file -> validation should fail.
 	dir := "testdata"
 	path := dir + "/empty_tmp.yaml"
-	if err := os.WriteFile(path, []byte("{}"), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte("{}"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	defer os.Remove(path)
+	defer func() { _ = os.Remove(path) }()
 	_, err := LoadFile(path)
 	if err == nil {
 		t.Fatal("expected validation error for empty config")

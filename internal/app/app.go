@@ -11,6 +11,7 @@ import (
 	"DbzGO/internal/config"
 	"DbzGO/internal/handler"
 	"DbzGO/internal/health"
+
 	cdc "github.com/Trendyol/go-pq-cdc"
 	kafkacdc "github.com/Trendyol/go-pq-cdc-kafka"
 )

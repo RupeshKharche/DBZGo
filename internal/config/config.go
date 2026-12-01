@@ -44,7 +44,7 @@ type fileConfig struct {
 
 // LoadFile reads an AppConfig from a YAML or JSON file.
 func LoadFile(path string) (AppConfig, error) {
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(path) // #nosec G304 -- path is provided by trusted CLI/config input
 	if err != nil {
 		return AppConfig{}, fmt.Errorf("read config: %w", err)
 	}
@@ -74,7 +74,7 @@ func LoadFile(path string) (AppConfig, error) {
 		return AppConfig{}, fmt.Errorf("unsupported config extension: %s", path)
 	}
 
-	cfg := AppConfig{CDC: fc.CDC, Kafka: fc.Kafka, HealthPort: fc.HealthPort}
+	cfg := AppConfig(fc)
 	cfg.CDC.SetDefault()
 	if cfg.HealthPort == 0 {
 		cfg.HealthPort = 8082
@@ -86,6 +86,16 @@ func LoadFile(path string) (AppConfig, error) {
 		return AppConfig{}, fmt.Errorf("invalid config: %w", err)
 	}
 	return cfg, nil
+}
+
+// firstNonEmpty returns the first non-empty value.
+func firstNonEmpty(values ...string) string {
+	for _, v := range values {
+		if v != "" {
+			return v
+		}
+	}
+	return ""
 }
 
 // loadFromEnv builds an AppConfig from environment variables with sensible defaults.
@@ -115,29 +125,13 @@ func loadFromEnv() (AppConfig, error) {
 		cfg.CDC.Slot.ProtoVersion = 2
 	}
 
-	if h := os.Getenv("PG_HOST"); h != "" {
-		cfg.CDC.Host = h
-	} else if cfg.CDC.Host == "" {
-		cfg.CDC.Host = "127.0.0.1"
-	}
+	cfg.CDC.Host = firstNonEmpty(os.Getenv("PG_HOST"), cfg.CDC.Host, "127.0.0.1")
 	if cfg.CDC.Port == 0 {
 		cfg.CDC.Port = 5432
 	}
-	if u := os.Getenv("PG_USER"); u != "" {
-		cfg.CDC.Username = u
-	} else if cfg.CDC.Username == "" {
-		cfg.CDC.Username = "cdc_user"
-	}
-	if p := os.Getenv("PG_PASSWORD"); p != "" {
-		cfg.CDC.Password = p
-	} else if cfg.CDC.Password == "" {
-		cfg.CDC.Password = "cdc_pass"
-	}
-	if d := os.Getenv("PG_DATABASE"); d != "" {
-		cfg.CDC.Database = d
-	} else if cfg.CDC.Database == "" {
-		cfg.CDC.Database = "cdc_db"
-	}
+	cfg.CDC.Username = firstNonEmpty(os.Getenv("PG_USER"), cfg.CDC.Username, "cdc_user")
+	cfg.CDC.Password = firstNonEmpty(os.Getenv("PG_PASSWORD"), cfg.CDC.Password, "cdc_pass")
+	cfg.CDC.Database = firstNonEmpty(os.Getenv("PG_DATABASE"), cfg.CDC.Database, "cdc_db")
 
 	// Kafka (Phase 4): enable only if brokers are provided.
 	if b := os.Getenv("KAFKA_BROKERS"); b != "" {
