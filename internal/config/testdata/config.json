@@ -1,0 +1,15 @@
+{
+  "host": "127.0.0.1",
+  "port": 5432,
+  "username": "cdc_user",
+  "password": "cdc_pass",
+  "database": "cdc_db",
+  "publication": {
+    "name": "cdc_publication",
+    "createIfNotExists": true,
+    "operations": ["INSERT", "UPDATE", "DELETE", "TRUNCATE"],
+    "tables": [{"name": "users", "schema": "public", "replicaIdentity": "FULL"}]
+  },
+  "slot": {"name": "cdc_slot", "createIfNotExists": true, "protoVersion": 2},
+  "metric": {"port": 8081}
+}
